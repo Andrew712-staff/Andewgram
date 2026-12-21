@@ -157,7 +157,11 @@ android {
 
     defaultConfig {
         minSdk 23
+        def telegramApiId = System.getenv("TELEGRAM_API_ID") ?: "0"
+        def telegramApiHash = System.getenv("TELEGRAM_API_HASH") ?: ""
 
+        buildConfigField "int", "TELEGRAM_API_ID", telegramApiId
+        buildConfigField "String", "TELEGRAM_API_HASH", "\"${telegramApiHash}\""
         vectorDrawables.generatedDensities = ['mdpi', 'hdpi', 'xhdpi', 'xxhdpi']
 
         multiDexEnabled true
